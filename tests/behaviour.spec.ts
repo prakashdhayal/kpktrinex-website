@@ -93,15 +93,15 @@ test('every product and project file has its page, on the home page, the lists, 
   }
 });
 
-test('KPK Solars: a demo is asked for on WhatsApp, its address is offered as the sign-in, and search engines get its page here', async ({ page }) => {
+test('KPK Solars: its website is one tap away, a demo is asked for on WhatsApp, and search engines get its website', async ({ page }) => {
   await open(page, '/products/kpk-solars/');
   const hero = page.locator('main .hero');
   const demo = await hero.getByRole('link', { name: 'Ask for a demo' }).getAttribute('href');
   expect(demo).toContain(`${CONTACT.whatsapp}?text=`);
   expect(decodeURIComponent(demo!), 'the message names the product').toContain('KPK Solars');
-  await expect(hero.getByRole('link', { name: /^Sign in/ })).toHaveAttribute('href', 'https://solars.kpktrinextechnologies.in/');
+  await expect(hero.getByRole('link', { name: /^Visit KPK Solars/ })).toHaveAttribute('href', 'https://solars.kpktrinextechnologies.in/');
   const data = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
-  expect(data.find((d) => d['@type'] === 'SoftwareApplication')?.url).toBe(`${FACTS.site}/products/kpk-solars/`);
+  expect(data.find((d) => d['@type'] === 'SoftwareApplication')?.url).toBe('https://solars.kpktrinextechnologies.in/');
 });
 
 test('every page\'s share card is a file of the site', async () => {
