@@ -5,7 +5,7 @@ tagline: Software for rooftop-solar companies, from the first call to the subsid
 summary: Leads and calls, site visits, quotations, installation jobs, stock, payments and the team's attendance - every branch in one web app that works on any phone, tablet or computer.
 seoTitle: "KPK Solars: Software for Solar Companies | KPK Trinex"
 seoDescription: "KPK Solars is software for rooftop-solar companies in India: leads, site visits, quotations, installation jobs, PM Surya Ghar subsidy steps, stock and payments."
-url: https://solar.kpktrinextechnologies.in/
+url: https://solars.kpktrinextechnologies.in/
 linkKind: signin
 mark: /products/kpk-solars/mark.svg
 shareImage: /products/kpk-solars/og-card.jpg
