@@ -1,5 +1,6 @@
 ---
 name: KPK Schools
+sector: For schools
 tagline: School management software for private schools in Rajasthan
 summary: Admissions, student attendance, fees and receipts, exams and marksheets, staff attendance and payroll, certificates, hostel and transport, and the school's accounts - in one web app that works on any phone, tablet or computer.
 seoTitle: "KPK Schools: School ERP for Rajasthan | KPK Trinex Technologies"

@@ -548,6 +548,11 @@ p {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 }
 
+/* four cards: two and two, never three and one */
+.grid.pairs {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -711,6 +716,15 @@ figure {
   max-width: 70ch;
 }
 
+/* a page that is all text starts at the same left edge as its heading */
+.wrap.prose {
+  max-width: var(--wrap);
+}
+
+.wrap.prose > * {
+  max-width: 70ch;
+}
+
 .prose h2 {
   margin-top: 1.6em;
   font-size: 1.4rem;
@@ -778,7 +792,7 @@ figure {
 .foot .cols {
   display: grid;
   gap: 28px;
-  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 0.6fr)) minmax(0, 1.1fr);
 }
 
 /* one column until the email address fits beside the rest unbroken */
@@ -843,6 +857,170 @@ figure {
 }
 
 .product-row p {
+  color: var(--muted);
+}
+
+.product-row .tagline {
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 0.5em;
+}
+
+/* every second product has its picture on the left */
+@media (min-width: 861px) {
+  .product-row:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .product-row:nth-of-type(even) .shot {
+    order: -1;
+  }
+}
+
+.with-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.with-mark img {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+/* the home page's two products, one over the other's corner */
+.hero-shots {
+  display: grid;
+}
+
+.hero-shots a {
+  width: 84%;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.hero-shots a + a {
+  justify-self: end;
+  margin-top: -23%;
+}
+
+.hero-shots a:hover .shot,
+.hero-shots a:focus-visible .shot {
+  border-color: var(--blue);
+}
+
+.hero-shots .shot {
+  display: flex;
+  flex-direction: column;
+}
+
+/* the name on top: the picture in front covers the lower corner of the one behind */
+.hero-shots figcaption {
+  order: -1;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-shots strong {
+  color: var(--ink);
+}
+
+/* a product's work in order: numbered, joined by a line */
+.flow {
+  list-style: none;
+  counter-reset: step;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 28px 20px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.flow li {
+  counter-increment: step;
+  position: relative;
+}
+
+.flow li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+}
+
+.flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: 44px;
+  right: -12px;
+  height: 2px;
+  background: var(--teal);
+}
+
+.flow h3 {
+  margin-bottom: 4px;
+}
+
+.flow p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* below a laptop the steps run down the page, the line beside them */
+@media (max-width: 1000px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .flow li {
+    padding: 0 0 24px 54px;
+  }
+
+  .flow li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .flow li:not(:last-child)::after {
+    top: 42px;
+    bottom: 6px;
+    left: 17px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 250px));
+  gap: 20px;
+  justify-content: center;
+}
+
+.phones img {
+  width: 100%;
+  border: 6px solid var(--navy);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+
+.phones figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 

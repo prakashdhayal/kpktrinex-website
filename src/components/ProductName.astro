@@ -1,0 +1,14 @@
+---
+/** A product's name as a heading, with its own mark beside it when it has one. */
+interface Props {
+  name: string;
+  mark?: string;
+  level: 1 | 2 | 3;
+  class?: string;
+}
+
+const { name, mark, level, class: className } = Astro.props;
+const Heading = `h${level}`;
+---
+
+<Heading class:list={['with-mark', className]}>{mark && <img src={mark} alt="" width="44" height="44" />}{name}</Heading>

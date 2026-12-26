@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
     `- Email: ${CONTACT.email}`,
     '',
     '## Products',
-    ...products.map((p) => `- [${p.data.name}](${COMPANY.site}/products/${p.id}/): ${p.data.tagline}. ${p.data.summary} Website: ${p.data.url}`),
+    ...products.map((p) => `- [${p.data.name}](${COMPANY.site}/products/${p.id}/): ${p.data.tagline}. ${p.data.summary} ${p.data.linkKind === 'website' ? 'Website' : 'Sign in (for its users)'}: ${p.data.url}`),
     '',
     '## Work for clients',
     ...(projects.length ? projects.map((p) => `- [${p.data.title} for ${p.data.client}](${COMPANY.site}/work/${p.id}/): ${p.data.summary}`) : ['- None listed yet.']),

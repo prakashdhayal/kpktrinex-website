@@ -3,6 +3,7 @@
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import ExternalLink from './ExternalLink.astro';
+import ProductName from './ProductName.astro';
 
 interface Props {
   product: CollectionEntry<'products'>;
@@ -11,18 +12,18 @@ interface Props {
 }
 
 const { product, level = 3 } = Astro.props;
-const { name, tagline, summary, url, screens } = product.data;
-const Heading = `h${level}`;
+const { name, sector, mark, tagline, summary, url, linkKind, screens } = product.data;
 ---
 
 <article class="product-row">
   <div>
-    <span class="pill">Product</span>
-    <Heading class="product-name">{name}</Heading>
-    <p>{tagline}. {summary}</p>
+    <span class="pill">{sector}</span>
+    <ProductName name={name} mark={mark} level={level} class="product-name" />
+    <p class="tagline">{tagline}.</p>
+    <p>{summary}</p>
     <div class="actions">
       <a class="btn primary" href={`/products/${product.id}/`}>About {name}</a>
-      <ExternalLink class="btn ghost" href={url}>Visit the website</ExternalLink>
+      <ExternalLink class="btn ghost" href={url}>{linkKind === 'website' ? 'Visit the website' : 'Sign in'}</ExternalLink>
     </div>
   </div>
   {screens[0] && (
