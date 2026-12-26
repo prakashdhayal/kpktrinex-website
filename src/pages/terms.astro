@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import { ADDRESS, COMPANY, CONTACT } from '../data/company';
 
 const updated = '26 December 2026';
@@ -32,7 +33,8 @@ const updated = '26 December 2026';
       </p>
 
       <h2>Our products</h2>
-      <p>KPK Schools has its own website, terms and privacy policy, which apply when you use it. KPK Solars is supplied to each solar company under its own agreement or quote.</p>
+      <p>KPK Schools and KPK Solars each have their own website, terms and privacy policy, which apply when you use them. For KPK Solars, see
+        its <ExternalLink href="https://solars.kpktrinextechnologies.in/terms">terms of service</ExternalLink>.</p>
 
       <h2>Work shown for clients</h2>
       <p>
