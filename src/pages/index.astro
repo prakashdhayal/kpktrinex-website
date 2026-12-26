@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProductRow from '../components/ProductRow.astro';
@@ -13,19 +14,32 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.deliver
 <Base
   title="Home"
   fullTitle={`${COMPANY.name} | Software & Websites, Rajasthan`}
-  description={`${COMPANY.name} is a software company in Rajasthan, India. We make our own products, like KPK Schools, and build websites and software for clients.`}
+  description={`${COMPANY.name} is a software company in Rajasthan, India. We make KPK Schools and KPK Solar, and build websites and software for clients.`}
 >
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap split hero-split">
+      <div>
       <span class="eyebrow">Software company · Rajasthan, India</span>
       <h1>Software and websites, built and run with care.</h1>
       <p class="lead">
-        {COMPANY.name} makes its own products - starting with KPK Schools, the school management software private schools
-        in Rajasthan run on every day - and builds websites and software for clients.
+        {COMPANY.name} makes KPK Schools for private schools and KPK Solar for rooftop-solar companies, and builds
+        websites and software for clients.
       </p>
       <div class="actions">
         <a class="btn primary" href="/products/">See our products</a>
         <a class="btn ghost" href="/contact/">Talk to us</a>
+      </div>
+      </div>
+      <div class="hero-shots">
+        {products.slice(0, 2).map((p) => p.data.screens[0] && (
+          <a href={`/products/${p.id}/`}>
+            <figure class="shot">
+              <Picture src={p.data.screens[0].src} alt={p.data.screens[0].alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[360, 480, 760, 1100]}
+                sizes="(max-width: 860px) 80vw, 460px" loading="eager" />
+              <figcaption><strong>{p.data.name}</strong> {p.data.sector.toLowerCase()}</figcaption>
+            </figure>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -43,7 +57,7 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.deliver
       </div>
       <div>
         <h3>We evolve</h3>
-        <p>Our products change with what their users tell us - KPK Schools is improved round after round from schools' feedback.</p>
+        <p>Our products change with what their users tell us - schools' feedback shapes KPK Schools, and solar companies' feedback shapes KPK Solar.</p>
       </div>
     </div>
   </section>
@@ -69,8 +83,10 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.deliver
       ) : (
         <div class="empty">
           <p>
-            Our first client websites are being built now. Each one will be shown here, with a link to it, once it is live
-            and the client agrees.
+            We design, build and host websites, and write software around the way a business already works. We show a
+            client's project here only once the client has agreed to it.
+          </p>
+          <p><a href="/contact/">Tell us what you need</a>
           </p>
         </div>
       )}

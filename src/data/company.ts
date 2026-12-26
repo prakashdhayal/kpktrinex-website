@@ -34,6 +34,9 @@ export const CONTACT = {
   email: 'hello@kpktrinextechnologies.in',
 } as const;
 
+/** A WhatsApp chat with us that opens with the words already typed. */
+export const whatsappAbout = (text: string) => `${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+
 export const NAV = [
   { href: '/products/', label: 'Products' },
   { href: '/work/', label: 'Work' },

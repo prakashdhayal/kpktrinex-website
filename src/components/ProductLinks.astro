@@ -1,0 +1,30 @@
+---
+/**
+ * The two ways on from a product's own page: a product with a public website is visited there; one whose address is only
+ * its sign-in page is asked about on WhatsApp, with the sign-in beside it for the people who already use it.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { whatsappAbout } from '../data/company';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+
+const { name, url, linkKind } = Astro.props.product.data;
+const demo = whatsappAbout(`Hello, I would like a demo of ${name}.`);
+---
+
+<div class="actions">
+  {linkKind === 'website' ? (
+    <>
+      <ExternalLink class="btn primary" href={url}>Visit {name}</ExternalLink>
+      <ExternalLink class="btn ghost" href={demo} arrow={false}>Ask for a demo</ExternalLink>
+    </>
+  ) : (
+    <>
+      <ExternalLink class="btn primary" href={demo} arrow={false}>Ask for a demo</ExternalLink>
+      <ExternalLink class="btn ghost" href={url}>Sign in</ExternalLink>
+    </>
+  )}
+</div>

@@ -17,8 +17,8 @@ npm run preview    # serve dist/ to check the build
 | What | Where |
 |---|---|
 | Company name, Udyam number, address, phone, email, menu | `src/data/company.ts` - word for word as on the Udyam certificate |
-| A product (its own page + link out) | `src/content/products/<name>.md`, screenshots in `public/products/<name>/` |
-| A client project (Work) | `src/content/projects/<name>.md`, screenshot in `public/work/` - see `src/content/projects/HOW-TO-ADD-A-PROJECT.txt` |
+| A product (its own page + link out) | `src/content/products/<name>.md`, screenshots in `src/assets/products/<name>/`, share card and mark in `public/products/<name>/`. `linkKind: signin` when its address is only a sign-in page |
+| A client project (Work) | `src/content/projects/<name>.md`, screenshot in `src/assets/work/` - see `src/content/projects/HOW-TO-ADD-A-PROJECT.txt` |
 | Pages | `src/pages/` (home, products, work, about, contact, privacy-policy, terms, 404, llms.txt) |
 | Look | `src/styles/global.css` (the logo's navy / blue / teal; Fraunces + Work Sans served from `public/fonts`) |
 | Domain | `public/CNAME` |

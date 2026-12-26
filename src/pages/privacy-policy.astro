@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import { ADDRESS, COMPANY, CONTACT } from '../data/company';
 
-const updated = '18 November 2026';
+const updated = '26 December 2026';
 ---
 
 <Base
@@ -22,10 +22,17 @@ const updated = '18 November 2026';
   <section class="section tight">
     <div class="wrap prose">
       <p>
-        This policy is for the website of {COMPANY.name} (Udyam Registration No. {COMPANY.udyam}), {ADDRESS.lines.join(', ')}
-        ("we", "us"), at <a href="/">{COMPANY.site.replace('https://', '')}</a>. Our products have their own
-        privacy policies on their own websites - for example <a href="/products/kpk-schools/">KPK Schools</a>.
+        This policy is for the website of {COMPANY.name} (Udyam Registration No. {COMPANY.udyam}), {ADDRESS.lines.join(', ')}{' '}
+        ("we", "us"), at <a href="/">{COMPANY.site.replace('https://', '')}</a>. It does not cover what is
+        recorded inside our products.
       </p>
+      <ul>
+        <li><a href="/products/kpk-schools/">KPK Schools</a> has its own privacy policy on its own website.</li>
+        <li>
+          In <a href="/products/kpk-solar/">KPK Solar</a>, each solar company decides what it records about its customers and
+          its people. Ask that company about it first; you can also write to us at the address below.
+        </li>
+      </ul>
 
       <h2>What this website collects</h2>
       <ul>

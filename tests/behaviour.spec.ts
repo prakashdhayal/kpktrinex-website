@@ -1,7 +1,7 @@
 /** What the site does beyond showing pages: the phone menu, the 404 page, llms.txt and the products from the content files. */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { ADDRESS, COMPANY, NAV } from '../src/data/company';
+import { ADDRESS, COMPANY, CONTACT, NAV } from '../src/data/company';
 import { FACTS, PAGES, readDist, sitemap } from './support/site';
 import { expect, fetchOnce, open, test } from './support/test';
 
@@ -90,6 +90,25 @@ test('every product and project file has its page, on the home page, the lists, 
         await expect(page.locator(`main a[href="${path}"]`).first(), `the home page links to ${path}`).toBeVisible();
       }
     }
+  }
+});
+
+test('KPK Solar: a demo is asked for on WhatsApp, its address is offered as the sign-in, and search engines get its page here', async ({ page }) => {
+  await open(page, '/products/kpk-solar/');
+  const hero = page.locator('main .hero');
+  const demo = await hero.getByRole('link', { name: 'Ask for a demo' }).getAttribute('href');
+  expect(demo).toContain(`${CONTACT.whatsapp}?text=`);
+  expect(decodeURIComponent(demo!), 'the message names the product').toContain('KPK Solar');
+  await expect(hero.getByRole('link', { name: /^Sign in/ })).toHaveAttribute('href', 'https://solar.kpktrinextechnologies.in/');
+  const data = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+  expect(data.find((d) => d['@type'] === 'SoftwareApplication')?.url).toBe(`${FACTS.site}/products/kpk-solar/`);
+});
+
+test('every page\'s share card is a file of the site', async () => {
+  for (const built of PAGES) {
+    const image = built.html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    expect(image, `${built.path} names a share card`).toBeTruthy();
+    expect(readDist(new URL(image!).pathname), `${built.path}: ${image}`).not.toBeNull();
   }
 });
 

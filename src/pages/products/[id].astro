@@ -4,7 +4,8 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ContactBand from '../../components/ContactBand.astro';
-import ExternalLink from '../../components/ExternalLink.astro';
+import ProductLinks from '../../components/ProductLinks.astro';
+import ProductName from '../../components/ProductName.astro';
 import { COMPANY } from '../../data/company';
 
 export async function getStaticPaths() {
@@ -16,7 +17,7 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const { name, tagline, summary, url, audience, highlights, screens, seoTitle, seoDescription, shareImage } = product.data;
+const { name, tagline, summary, url, linkKind, mark, audience, highlights, screens, flow, flowTitle, phoneScreens, phoneTitle, phoneText, seoTitle, seoDescription, shareImage } = product.data;
 const { Content } = await render(product);
 
 const software = {
@@ -24,7 +25,8 @@ const software = {
   '@type': 'SoftwareApplication',
   name,
   description: summary,
-  url,
+  // a sign-in page says nothing about the product: this page is its address then
+  url: linkKind === 'website' ? url : `${COMPANY.site}/products/${product.id}/`,
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Any (web browser)',
   featureList: highlights.map((h) => h.title),
@@ -45,12 +47,9 @@ const software = {
     <div class="wrap split">
       <div>
         <span class="eyebrow">A product of {COMPANY.name}</span>
-        <h1>{name}</h1>
+        <ProductName name={name} mark={mark} level={1} />
         <p class="lead">{tagline}. {summary}</p>
-        <div class="actions">
-          <ExternalLink class="btn primary" href={url}>Visit {name}</ExternalLink>
-          <a class="btn ghost" href="/contact/">Ask for a demo</a>
-        </div>
+        <ProductLinks product={product} />
       </div>
       {screens[0] && (
         <figure class="shot">
@@ -60,6 +59,22 @@ const software = {
       )}
     </div>
   </section>
+
+  {flow.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>{flowTitle}</h2>
+        <ol class="flow">
+          {flow.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
 
   <section class="section alt">
     <div class="wrap">
@@ -76,7 +91,27 @@ const software = {
     </div>
   </section>
 
-  <section class="section">
+  {phoneScreens.length > 0 && (
+    <section class="section phones-section">
+      <div class="wrap split">
+        <div>
+          <h2>{phoneTitle}</h2>
+          <p class="lead">{phoneText}</p>
+        </div>
+        <div class="phones">
+          {phoneScreens.map((s) => (
+            <figure>
+              <Picture src={s.src} alt={s.alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[260, 390, 520, 780]}
+                sizes="(max-width: 860px) 44vw, 250px" loading="lazy" />
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class={phoneScreens.length > 0 ? 'section alt' : 'section'}>
     <div class={screens.length > 1 ? 'wrap split' : 'wrap'}>
       {screens.length > 1 && (
         <figure class="shot">
@@ -93,6 +128,6 @@ const software = {
   </section>
 
   <section class="section tight">
-    <div class="wrap"><ContactBand title={`See ${name} for yourself`} text="Visit its website, or call us for a demo." /></div>
+    <div class="wrap"><ContactBand title={`See ${name} for yourself`} text={linkKind === 'website' ? 'Visit its website, or call us for a demo.' : 'Call us, or ask for a demo on WhatsApp.'} /></div>
   </section>
 </Base>

@@ -12,13 +12,13 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.deliver
   title="Work"
   pageType="CollectionPage"
   crumbs={[{ name: 'Work', href: '/work/' }]}
-  description={`Websites and software ${COMPANY.name} has built and delivered for clients in Rajasthan and beyond - each shown with the client's agreement and a link to it.`}
+  description={`Websites and software ${COMPANY.name} builds and looks after for clients. A client's project is shown here only with the client's agreement.`}
 >
   <section class="page-head">
     <div class="wrap">
       <span class="eyebrow">Work</span>
       <h1>Built for our clients</h1>
-      <p class="lead">Websites and software we have delivered. Each is shown with the client's agreement - open it and see it working.</p>
+      <p class="lead">Websites and software made for one client at a time, and looked after once they are live.</p>
     </div>
   </section>
 
@@ -28,7 +28,7 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.deliver
         <div class="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
       ) : (
         <div class="empty">
-          <p>Our first client websites are being built now. Each one will be listed here, with a link to it, once it is live and the client agrees.</p>
+          <p>We show a client's project here, with a link to it, only once the client has agreed. Until then, <a href="/contact/">ask us</a> about what we can build for you, or see <a href="/products/">our own products</a>.</p>
         </div>
       )}
     </div>

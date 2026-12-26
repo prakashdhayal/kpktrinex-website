@@ -5,6 +5,7 @@
  * header with a menu that works without JavaScript on a phone, breadcrumbs, and the footer with the registered name,
  * address and Udyam number - the same on every page, as Meta and search engines check them.
  */
+import { getCollection } from 'astro:content';
 import '../styles/global.css';
 import ExternalLink from '../components/ExternalLink.astro';
 import { ADDRESS, COMPANY, CONTACT, NAV } from '../data/company';
@@ -32,6 +33,7 @@ interface Props {
 }
 
 const { title, description, image, pageType = 'WebPage', crumbs, noindex = false, jsonLd = [] } = Astro.props;
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 const path = Astro.url.pathname;
 const isHome = path === '/';
 const canonical = new URL(path, Astro.site).href;
@@ -48,7 +50,7 @@ const organisation = {
   name: COMPANY.name,
   legalName: COMPANY.legalName,
   slogan: COMPANY.slogan,
-  description: `${COMPANY.name} is a software company in Rajasthan, India: it makes and runs its own products, starting with KPK Schools, and builds websites and software for clients.`,
+  description: `${COMPANY.name} is a software company in Rajasthan, India: it makes and runs its own products, ${products.map((p) => p.data.name).join(' and ')}, and builds websites and software for clients.`,
   url: `${COMPANY.site}/`,
   logo: { '@type': 'ImageObject', url: `${COMPANY.site}/icon-512.png`, width: 512, height: 512 },
   image: `${COMPANY.site}/og-card.jpg`,
@@ -65,7 +67,7 @@ const organisation = {
     addressCountry: ADDRESS.country,
   },
   areaServed: { '@type': 'Country', name: 'India' },
-  knowsAbout: ['Software development', 'Website development', 'School management software', 'Web applications', 'Software support and maintenance'],
+  knowsAbout: ['Software development', 'Website development', 'School management software', 'Software for solar companies', 'Web applications', 'Software support and maintenance'],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: CONTACT.phone, email: CONTACT.email, areaServed: 'IN', availableLanguage: ['English', 'Hindi'] }],
   identifier: { '@type': 'PropertyValue', propertyID: 'Udyam Registration Number', value: COMPANY.udyam },
 };
@@ -175,6 +177,12 @@ const year = new Date().getFullYear();
               {ADDRESS.lines.map((line) => <>{line}<br /></>)}
             </address>
           </div>
+          <nav aria-label="Products">
+            <h2>Products</h2>
+            <ul>
+              {products.map((p) => <li><a href={`/products/${p.id}/`}>{p.data.name}</a></li>)}
+            </ul>
+          </nav>
           <nav aria-label="Company">
             <h2>Company</h2>
             <ul>
