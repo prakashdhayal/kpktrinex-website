@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 /**
  * Two kinds of page, one Markdown file each:
- * - products: what KPK Trinex makes and runs (KPK Schools, KPK Solar). Each has its own page and a link out: to its website, or to its sign-in.
+ * - products: what KPK Trinex makes and runs (KPK Schools, KPK Solars). Each has its own page and a link out: to its website, or to its sign-in.
  * - projects: websites and software delivered for clients, shown only with the client's permission, linking to theirs.
  * A new file is all it takes: the lists, the home page and the sitemap pick it up. Screenshots sit beside the text in
  * src/assets and are turned into small AVIF / WebP copies for each screen size at build time.

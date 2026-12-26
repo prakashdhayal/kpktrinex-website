@@ -16,7 +16,7 @@ npm run preview    # serve dist/ to check the build
 
 | What | Where |
 |---|---|
-| Company name, Udyam number, address, phone, email, menu | `src/data/company.ts` - word for word as on the Udyam certificate |
+| Company name, Udyam number, address, phone, email, menu | `src/data/company.ts` - name and number word for word as on the Udyam certificate |
 | A product (its own page + link out) | `src/content/products/<name>.md`, screenshots in `src/assets/products/<name>/`, share card and mark in `public/products/<name>/`. `linkKind: signin` when its address is only a sign-in page |
 | A client project (Work) | `src/content/projects/<name>.md`, screenshot in `src/assets/work/` - see `src/content/projects/HOW-TO-ADD-A-PROJECT.txt` |
 | Pages | `src/pages/` (home, products, work, about, contact, privacy-policy, terms, 404, llms.txt) |
@@ -29,7 +29,8 @@ A new product or project is one Markdown file: the home page, the lists, the sit
 
 - Only what is true today: no invented clients, testimonials, numbers or certifications; no prices.
 - A client's work is shown only with the client's agreement.
-- The legal name, address and Udyam number stay exactly as registered - Meta and Google compare them.
+- The legal name and Udyam number stay exactly as registered - Meta and Google compare them. The address stops at the
+  town, district, state and PIN: the house and village are left out on purpose.
 - No third-party scripts, fonts, analytics or cookies (the privacy policy says so).
 
 ## Search engines and sharing

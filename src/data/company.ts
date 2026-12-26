@@ -1,5 +1,5 @@
 /**
- * The company as registered - every page, the footer and the structured data read it from here. The name, the address
+ * The company as registered - every page, the footer and the structured data read it from here. The name
  * and the Udyam number are word for word as on the Udyam Registration Certificate: Meta, Google and anyone checking
  * compare them, so change them only when the certificate changes.
  */
@@ -15,11 +15,13 @@ export const COMPANY = {
   site: 'https://kpktrinextechnologies.in',
 } as const;
 
-/** The registered office, as on the certificate, line by line. */
+/**
+ * The registered office's place, as on the certificate. The house and the village are left out on purpose (the owner's
+ * decision, 26 December 2026): it is a home. Never put them back on the site.
+ */
 export const ADDRESS = {
-  lines: ['House No. 312, Dhayal Farm House', 'Dhayalo ki Dhani, Village Bhawsiya', 'Parbatsar, District Didwana Kuchaman', 'Rajasthan 341512, India'],
+  lines: ['Parbatsar, District Didwana Kuchaman', 'Rajasthan 341512, India'],
   short: 'Parbatsar, Didwana Kuchaman, Rajasthan 341512',
-  street: 'House No. 312, Dhayal Farm House, Dhayalo ki Dhani, Village Bhawsiya',
   locality: 'Parbatsar',
   district: 'Didwana Kuchaman',
   region: 'Rajasthan',

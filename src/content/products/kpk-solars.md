@@ -1,14 +1,14 @@
 ---
-name: KPK Solar
+name: KPK Solars
 sector: For solar companies
 tagline: Software for rooftop-solar companies, from the first call to the subsidy
 summary: Leads and calls, site visits, quotations, installation jobs, stock, payments and the team's attendance - every branch in one web app that works on any phone, tablet or computer.
-seoTitle: "KPK Solar: Software for Solar Companies | KPK Trinex"
-seoDescription: "KPK Solar is software for rooftop-solar companies in India: leads, site visits, quotations, installation jobs, PM Surya Ghar subsidy steps, stock and payments."
+seoTitle: "KPK Solars: Software for Solar Companies | KPK Trinex"
+seoDescription: "KPK Solars is software for rooftop-solar companies in India: leads, site visits, quotations, installation jobs, PM Surya Ghar subsidy steps, stock and payments."
 url: https://solar.kpktrinextechnologies.in/
 linkKind: signin
-mark: /products/kpk-solar/mark.svg
-shareImage: /products/kpk-solar/og-card.jpg
+mark: /products/kpk-solars/mark.svg
+shareImage: /products/kpk-solars/og-card.jpg
 order: 2
 audience: Rooftop-solar companies with one branch or several - owners, branch managers, callers, surveyors, installers, the store and accounts.
 flowTitle: One customer, followed all the way
@@ -39,22 +39,22 @@ highlights:
   - title: Branches and people
     text: Each person sees the branches and work that are theirs. Attendance, leave, reports in PDF and Excel, and flags for work that is running late.
 screens:
-  - src: ../../assets/products/kpk-solar/dashboard.webp
-    alt: The KPK Solar dashboard of a demo company, with leads, visits, quotations, jobs running, kW installed and money collected
-  - src: ../../assets/products/kpk-solar/jobs.webp
-    alt: "Jobs in KPK Solar: each installation with the step it waits on, who has it, how far it is and what is paid"
+  - src: ../../assets/products/kpk-solars/dashboard.webp
+    alt: The KPK Solars dashboard of a demo company, with leads, visits, quotations, jobs running, kW installed and money collected
+  - src: ../../assets/products/kpk-solars/jobs.webp
+    alt: "Jobs in KPK Solars: each installation with the step it waits on, who has it, how far it is and what is paid"
 phoneTitle: In the field, and in the customer's hand
 phoneText: Surveyors and installers work from their phones, in Hindi or English. The customer gets a link that shows how far their own solar system has come, with no app and no sign-in.
 phoneScreens:
-  - src: ../../assets/products/kpk-solar/visits-phone.webp
+  - src: ../../assets/products/kpk-solars/visits-phone.webp
     alt: "A surveyor's visits on a phone: each customer with the day, the site form's progress and buttons to call or WhatsApp"
     caption: A surveyor's visits
-  - src: ../../assets/products/kpk-solar/track-my-solar.webp
+  - src: ../../assets/products/kpk-solars/track-my-solar.webp
     alt: "The customer's progress page in Hindi: 8 of 10 steps done, the subsidy application under way"
     caption: The customer's own page, in Hindi
 ---
 
-KPK Solar is our second product, built and run by KPK Trinex Technologies. Solar companies use it to follow each
+KPK Solars is our second product, built and run by KPK Trinex Technologies. Solar companies use it to follow each
 customer from the first call to the net meter and the subsidy, and to see what every branch and every team has to do
 today.
 

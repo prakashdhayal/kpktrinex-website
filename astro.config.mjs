@@ -6,5 +6,5 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://kpktrinextechnologies.in',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') })],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/products/kpk-solar/') })],
 });
