@@ -33,7 +33,7 @@ so a new page or product is covered without touching the tests. Contact details 
 - `layout.spec.ts` - every page at 375 / 768 / 1366 px: no sideways scroll, nothing past the right edge.
 - `behaviour.spec.ts` - the phone menu (opens, Escape / tap outside / a link close it), the laptop menu, the skip
   link, the 404 page, every product / project file reaching its page, the lists, the sitemap and llms.txt, the footer's
-  registered name, address and Udyam number on every page, KPK Solars' demo and sign-in links, every share card's file.
+  registered name, address and Udyam number on every page, KPK Solars' website and demo links, every share card's file.
 - `support/test.ts` watches every page a test opens: a console error, a script error or a file of the site answering
   4xx/5xx fails the test. **Any request to another site fails too** - the site promises no third-party scripts, fonts,
   analytics or cookies (`THIRD_PARTY = 'forbidden'` in `support/site.ts`).
@@ -46,7 +46,7 @@ real defect in what the site says, ask the user before changing the words.
 | What | Where |
 |---|---|
 | Company name, Udyam number, address, phone, email, WhatsApp, menu | `src/data/company.ts` - name and number word for word as on the Udyam certificate |
-| A product (its page, the lists, the sitemap, llms.txt) | `src/content/products/<name>.md`, screenshots in `src/assets/products/<name>/`; `linkKind: signin` when its address is only a sign-in page (KPK Solars), then a demo is asked for on WhatsApp |
+| A product (its page, the lists, the sitemap, llms.txt) | `src/content/products/<name>.md`, screenshots in `src/assets/products/<name>/`; `linkKind: signin` when its address is only a sign-in page, then a demo is asked for on WhatsApp |
 | A client project (Work) | `src/content/projects/<name>.md` - see `src/content/projects/HOW-TO-ADD-A-PROJECT.txt` |
 | Pages | `src/pages/` (home, products, work, about, contact, privacy-policy, terms, 404, llms.txt) |
 | Every page's head, header, footer, phone menu | `src/layouts/Base.astro` |
